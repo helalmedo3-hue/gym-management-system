@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gym Management · demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">GM</span>
+      <div>
+        <strong>Gym Management</strong>
+        <small>members · plans · check-ins · payments</small>
+      </div>
+    </div>
+    <span class="badge">Demo · sample data</span>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab is-on" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="members">Members</button>
+    <button class="tab" data-view="plans">Plans</button>
+    <button class="tab" data-view="checkins">Check-ins</button>
+  </nav>
+
+  <main>
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="view" id="view-dashboard">
+      <h1>Dashboard</h1>
+      <p class="lede">Today at a glance.</p>
+      <div class="stats" id="stats"></div>
+      <div class="cols">
+        <div class="card">
+          <h2>Latest check-ins</h2>
+          <div id="dash-checkins" class="muted">Loading…</div>
+        </div>
+        <div class="card">
+          <h2>Plans</h2>
+          <div id="dash-plans" class="muted">Loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-members" hidden>
+      <div class="head">
+        <h1>Members</h1>
+        <button class="btn" id="toggle-add-member">Add member</button>
+      </div>
+
+      <form class="form card" id="form-member" hidden>
+        <h2>New member</h2>
+        <div class="grid3">
+          <label>Full name <input name="fullName" required maxlength="80" /></label>
+          <label>Phone <input name="phone" required maxlength="20" placeholder="01000000000" /></label>
+          <label>Email (optional) <input name="email" type="email" maxlength="120" /></label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Save member</button>
+          <button class="btn ghost" type="button" id="cancel-add-member">Cancel</button>
+        </div>
+      </form>
+
+      <form class="search" id="form-search">
+        <input name="q" type="search" placeholder="Search by name or phone…" />
+        <button class="btn ghost" type="submit">Search</button>
+      </form>
+
+      <div id="members-list" class="muted">Loading…</div>
+    </section>
+
+    <section class="view" id="view-member" hidden>
+      <button class="btn ghost back" id="back-to-members">← All members</button>
+      <div id="member-detail"></div>
+    </section>
+
+    <section class="view" id="view-plans" hidden>
+      <h1>Plans</h1>
+      <div id="plans-list" class="muted">Loading…</div>
+      <form class="form card" id="form-plan">
+        <h2>Add a plan</h2>
+        <div class="grid3">
+          <label>Name <input name="name" required maxlength="60" /></label>
+          <label>Days <input name="durationDays" type="number" min="1" max="3650" value="30" required /></label>
+          <label>Price <input name="price" type="number" min="0" step="0.01" value="450" required /></label>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Add plan</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="view-checkins" hidden>
+      <h1>Check-ins</h1>
+      <form class="form card" id="form-checkin">
+        <h2>Check someone in</h2>
+        <div class="grid2">
+          <label>Member <select name="memberId" id="checkin-member" required></select></label>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Check in</button></div>
+        <p class="muted small">The door only opens for a member with a membership that covers today, and only once a day.</p>
+      </form>
+      <h2 class="section-title">Recent</h2>
+      <div id="checkins-list" class="muted">Loading…</div>
+    </section>
+  </main>
+
+  <footer><p>Sample data only. No real members, payments or gym records.</p></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
